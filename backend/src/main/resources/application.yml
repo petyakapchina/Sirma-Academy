@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: smartbudget
+  datasource:
+    url: jdbc:postgresql://localhost:5432/smartbudget
+    username: smartbudget
+    password: smartbudget
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+server:
+  port: 8080
+
+smartbudget:
+  auth:
+    username: ${SMARTBUDGET_AUTH_USERNAME:smartbudget}
+    password: ${SMARTBUDGET_AUTH_PASSWORD:smartbudget}
+  cors:
+    allowed-origins: ${SMARTBUDGET_CORS_ALLOWED_ORIGINS:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
